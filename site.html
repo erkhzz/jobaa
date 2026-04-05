@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Жобалық іс-әрекет - Кәсіби Постер</title>
+    <style>
+        :root {
+            --primary: #1E3A8A; /* Қою көк */
+            --primary-light: #3B82F6; /* Ашық көк */
+            --secondary: #059669; /* Жасыл */
+            --accent: #F59E0B; /* Сарғыш */
+            --bg-color: #F0F9FF; /* Өте ашық көк фон */
+            --card-bg: #FFFFFF;
+            --text-main: #1F2937;
+            --text-muted: #64748B;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            background-image: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%);
+            color: var(--text-main);
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        .poster {
+            max-width: 1000px;
+            width: 100%;
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(30, 58, 138, 0.15);
+            overflow: hidden;
+            border: 1px solid #E2E8F0;
+        }
+
+        /* Тақырып бөлімі (Header) */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 50px 30px;
+            text-align: center;
+        }
+
+        .header-badge {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 14px;
+            display: inline-block;
+            margin-bottom: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .header h1 {
+            margin: 10px 0;
+            font-size: 32px;
+            text-transform: uppercase;
+            font-weight: 800;
+        }
+
+        .container {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        /* Секция тақырыптары */
+        .section-title {
+            color: var(--primary);
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0 0 15px 0;
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 8px;
+            display: inline-block;
+        }
+
+        /* Карточкалар */
+        .card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+
+        ul {
+            padding-left: 20px;
+            margin: 0;
+        }
+
+        li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+            position: relative;
+            list-style: none;
+        }
+
+        li::before {
+            content: '•';
+            color: var(--secondary);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+
+        p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        /* Кесте */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            font-size: 15px;
+            border: 1px solid #CBD5E1;
+        }
+
+        th {
+            background-color: #F1F5F9;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* Практикалық тапсырма блогы */
+        .task-box {
+            background: #FFFBEB;
+            border-left: 8px solid var(--accent);
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        .task-box h2 {
+            color: #92400E;
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .task-inner {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #FDE68A;
+        }
+
+        .task-sub-title {
+            color: #B45309;
+            font-size: 18px;
+            font-weight: 700;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        /* Төменгі бөлім (Footer) */
+        .footer {
+            background: #F1F5F9;
+            padding: 25px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #E2E8F0;
+        }
+
+        .author-info {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .footer-school {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 { grid-template-columns: 1fr; }
+            .header h1 { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="poster">
+    <div class="header">
+        <div class="header-badge">СӨЖ №4</div>
+        <p>ПӘН: ЦИФРЛЫҚ САУАТТЫЛЫҚ</p>
+        <h1>Тақырып 1: Жобалық іс-әрекеттің мәні мен маңызы</h1>
+    </div>
+
+    <div class="container">
+        
+        <section>
+            <h2 class="section-title">1. Теориялық талдау</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Негізгі ұғым</h3>
+                    <p><strong>Жобалық іс-әрекет</strong> — оқушылардың нақты мәселені шешуге немесе белгілі бір өнім жасауға бағытталған, мақсатты, жоспарлы және нәтижеге бағдарланған қызметі.</p>
+                    <p>Бұл іс-әрекет оқушының өз бетімен ізденуіне, шығармашылықпен жұмыс жасауына және сын тұрғысынан ойлауына негізделеді.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Цифрлық сауаттылықтағы рөлі</h3>
+                    <ul>
+                        <li>Цифрлық құралдарды нақты мақсатта пайдалануды үйретеді.</li>
+                        <li>Ақпаратты іздеу, сұрыптау және талдау дағдыларын қалыптастырады.</li>
+                        <li>Командалық жұмыс пен коммуникацияны дамытады.</li>
+                        <li>Теориялық білімді практикалық дағдыларға айналдырады.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2 class="section-title">2. Бастауыш сыныптағы ерекшеліктер</h2>
+            <div class="grid-2">
+                <div>
+                    <ul>
+                        <li>Жобалар қысқа мерзімді (1–2 сабақ) болуы тиіс.</li>
+                        <li>Тақырып күнделікті өмірге жақын болуы керек.</li>
+                        <li>Нәтиже (өнім) көрінетін болуы маңызды.</li>
+                    </ul>
+                </div>
+                <div>
+                    <p style="color: var(--text-muted); font-style: italic; border-left: 4px solid var(--primary-light); padding-left: 15px;">
+                        Мұғалімнің қолдауы жоғары деңгейде болып, оқушылар дербестікке кезең-кезеңмен үйретіледі. Ойын элементтері мен визуалды нәтиже басты назарда болады.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2 class="section-title">3. Мұғалім мен оқушының рөлі</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Мұғалімнің рөлі</th>
+                        <th>Оқушының рөлі</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Жоба тақырыбын ұсынады немесе таңдауға көмектеседі.</td>
+                        <td>Тақырыпты қабылдайды немесе өз идеясын ұсынады.</td>
+                    </tr>
+                    <tr>
+                        <td>Жоспарлауға бағыттайды, кезеңдерді түсіндіреді.</td>
+                        <td>Жоспар құруға белсене қатысады.</td>
+                    </tr>
+                    <tr>
+                        <td>Ресурстар мен құралдармен таныстырады.</td>
+                        <td>Ақпарат іздейді, мәліметтер жинайды.</td>
+                    </tr>
+                    <tr>
+                        <td>Жұмыс барысын бақылайды, кеңес береді.</td>
+                        <td>Тапсырманы орындайды, мәселені шешеді.</td>
+                    </tr>
+                    <tr>
+                        <td>Нәтижені бірге бағалайды (рефлексия).</td>
+                        <td>Жұмысын таныстырады, өзін-өзі бағалайды.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="task-box">
+            <h2>Практикалық тапсырма: «Менің цифрлық күнделігім»</h2>
+            <div class="task-inner">
+                <p><strong>Нысаналы топ:</strong> 3-сынып | <strong>Уақыты:</strong> 2 сабақ</p>
+                <p><strong>Жағдаят:</strong> Айша компьютермен жұмыс жасауды жаңа үйренді. Оған өзі туралы цифрлық жоба жасау тапсырылды.</p>
+                
+                <div class="task-sub-title">Орындалатын міндеттер:</div>
+                <ul>
+                    <li><strong>Мәтін:</strong> Өзі туралы 3–4 сөйлем жазу (Word / Google Docs).</li>
+                    <li><strong>Мультимедиа:</strong> 1 фото қосу.</li>
+                    <li><strong>Техникалық:</strong> Файлды сақтап, мұғалімге жіберу.</li>
+                </ul>
+
+                <div class="task-sub-title">Іске асыру кезеңдері:</div>
+                <p><strong>1-сабақ:</strong> Мұғалім үлгі береді. Оқушылар мәтінді теріп, фото кірістіруді үйренеді.</p>
+                <p><strong>2-сабақ:</strong> Файлды «Өзім_туралы.docx» деп атап, Classroom арқылы жібереді. Жұмысты қорғайды.</p>
+            </div>
+        </section>
+
+    </div>
+
+    <div class="footer">
+        <div class="author-info">Орындаған: Амен Ерхан</div>
+    </div>
+</div>
+
+</body>
+</html>
